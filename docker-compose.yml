@@ -1,46 +1,46 @@
 services:
 
-  hi-sportdb-mongo:
-    image: registry.diginfra.net/tsd/hi-sportdb-mongo:0.0.3
-    ports:
-      - '27017:27017'
-    expose:
-      - '27017'
-    volumes:
-      - hi-sportdb-mongo-data:/data/db
-    healthcheck:
-      test: [ "CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })' > /dev/null" ]
-      interval: 5s
-      timeout: 5s
-      retries: 30
-    restart: unless-stopped
-    networks:
-      - hi-sportdb-net
+  #hi-sportdb-mongo:
+  #  image: registry.diginfra.net/tsd/hi-sportdb-mongo:0.0.3
+  #  ports:
+  #    - '27017:27017'
+  #  expose:
+  #    - '27017'
+  #  volumes:
+  #    - hi-sportdb-mongo-data:/data/db
+  #  healthcheck:
+  #    test: [ "CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })' > /dev/null" ]
+  #    interval: 5s
+  #    timeout: 5s
+  #    retries: 30
+  #  restart: unless-stopped
+  #  networks:
+  #    - hi-sportdb-net
 
-  hi-sportdb-panoptes:
-    image: registry.diginfra.net/tsd/panoptes-backend:hi-sportdb
-    environment:
-      - ES_HOST=${ES_HOST}
-      - ES_PORT=${ES_PORT}
-      - ES_SCHEME=${ES_SCHEME}
-      - ES_USERNAME=${ES_USERNAME}
-      - ES_PASSWORD=${ES_PASSWORD}
-      - MONGO_CONNECTION=${MONGO}
-    depends_on:
-      hi-sportdb-mongo:
-        condition: service_healthy
-    ports:
-      - '8000:8000'
-    expose:
-      - '8000'
-    restart: unless-stopped
-    networks:
-      - hi-sportdb-net
+  #hi-sportdb-panoptes:
+  #  image: registry.diginfra.net/tsd/panoptes-backend:hi-sportdb
+  #  environment:
+  #    - ES_HOST=${ES_HOST}
+  #    - ES_PORT=${ES_PORT}
+  #    - ES_SCHEME=${ES_SCHEME}
+  #    - ES_USERNAME=${ES_USERNAME}
+  #    - ES_PASSWORD=${ES_PASSWORD}
+  #    - MONGO_CONNECTION=${MONGO}
+  #  depends_on:
+  #    hi-sportdb-mongo:
+  #      condition: service_healthy
+  #  ports:
+  #    - '8000:8000'
+  #  expose:
+  #    - '8000'
+  #  restart: unless-stopped
+  #  networks:
+  #    - hi-sportdb-net
 
   hi-sportdb-panoptes-browser:
     image: registry.diginfra.net/tsd/hi-sportdb-browser:0.0.5
     environment:
-      - VITE_PANOPTES_URL=http://localhost:8000
+      - VITE_PANOPTES_URL=https://api.sport.huygens.knaw.nl
       - VITE_PANOPTES_IS_EMBEDDED=false
       - VITE_PANOPTES_DATASET=sport
       - VITE_PANOPTES_SEARCH_PATH=/$$dataset/search

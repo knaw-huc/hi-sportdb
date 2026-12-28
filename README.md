@@ -118,15 +118,16 @@ python index_collections.py data/sport/ingforms/data
 
 ## Docker
 
-The full stack (MongoDB, Elasticsearch, the Panoptes backend, the browser
-frontend, and this indexer) is defined in `docker-compose.yml`:
+The local Docker compose file only starts up a browser container, with the browser pointing to the SportDB backend currently in use:
 
 ```bash
 docker compose up
 ```
 
-The indexer image is built from `Dockerfile.indexer`, which contains the script for indexing the Excel file into an ElasticSearch instance.
+If you need to point to your own MongoDB and / Panoptes, you can uncomment the MongoDB and Panoptes container sections and use
+your own images.
 
+The indexer image is built from `Dockerfile.indexer`, which contains the script for indexing the Excel file into an ElasticSearch instance.
 The indexer image is not strictly necessary; you can point to an existing ElasticSearch (and MongoDB) by using environment variables.
 
 ```
