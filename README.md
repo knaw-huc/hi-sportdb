@@ -124,8 +124,7 @@ The local Docker compose file only starts up a browser container, with the brows
 docker compose up
 ```
 
-If you need to point to your own MongoDB and / Panoptes, you can uncomment the MongoDB and Panoptes container sections and use
-your own images.
+If you need to point to your own Panoptes, you can use the env. variables PANOPTES_URL and PANOPTES_DATASET to point to the correct instance.
 
 The indexer image is built from `Dockerfile.indexer`, which contains the script for indexing the Excel file into an ElasticSearch instance.
 The indexer image is not strictly necessary; you can point to an existing ElasticSearch (and MongoDB) by using environment variables.
