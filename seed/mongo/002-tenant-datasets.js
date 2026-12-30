@@ -1,5 +1,5 @@
 const DATA_TYPE_ELASTIC = "elasticsearch";
-const TENANT_DB = "tenant-sport";
+const TENANT_DB = "sport";
 const DATASET_NAME = "sport";
 const ES_INDEX = "hi-sportdb";
 const DATA_TYPE = DATA_TYPE_ELASTIC;

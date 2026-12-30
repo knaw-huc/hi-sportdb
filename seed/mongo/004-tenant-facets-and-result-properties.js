@@ -1,4 +1,4 @@
-const TENANT_DB = "tenant-sport";
+const TENANT_DB = "sport";
 const DATASET_NAME = "sport";
 
 const tenantDb = db.getSiblingDB(TENANT_DB);
